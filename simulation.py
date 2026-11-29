@@ -1,3 +1,4 @@
+# Season simulation engine used to evaluate pricing methods
 import numpy as np
 from config import PARAMS
 from data_generator import demand_rate, generate_competitor_prices

@@ -2,6 +2,7 @@
 
 NOTE: Ye starter values hain, P1 final karega. Baaki log isko edit na karein.
 """
+# Global parameters (hotel, demand model, competitor, simulation)
 PARAMS = {
     # ---------------- Hotel ----------------
     "total_rooms": 100,        # Rooms available to sell in one season

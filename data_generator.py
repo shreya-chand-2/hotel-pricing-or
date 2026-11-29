@@ -1,3 +1,4 @@
+# Linear demand model and synthetic data generation
 import os
 import numpy as np
 import pandas as pd
