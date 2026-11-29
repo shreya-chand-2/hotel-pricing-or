@@ -17,7 +17,7 @@ def unconstrained_price(comp_price, p):
 
 
 # ---- 1) Effect of competitor price ----
-comps = np.arange(2000, 5001, 500)
+comps = np.arange(2500, 4501, 500)
 print("Competitor price vs optimal price (occupancy = 40%)")
 print(f"{'comp':>6} {'p* (no limits)':>15} {'final price':>12}")
 final_c = []
@@ -27,23 +27,23 @@ for comp in comps:
     print(f"{comp:>6} {unconstrained_price(comp, PARAMS):>15.1f} {fp:>12.1f}")
 
 # ---- 2) Effect of price sensitivity b ----
-print("\nPrice sensitivity b vs optimal price (comp = 3000, occupancy = 0%)")
-print(f"{'b':>7} {'final price':>12}")
-bs = np.array([0.02, 0.025, 0.03, 0.04, 0.05, 0.06])
+print("\nPrice sensitivity b vs optimal price (comp = 3500, occupancy = 0%)")
+print(f"{'b':>8} {'final price':>12}")
+bs = np.array([0.001, 0.00125, 0.0015, 0.002, 0.0025, 0.003])
 final_b = []
 for b in bs:
     q = dict(PARAMS, demand_b=float(b))
-    fp = get_lp_price(0.0, 3000, q)
+    fp = get_lp_price(0.0, 3500, q)
     final_b.append(fp)
-    print(f"{b:>7.3f} {fp:>12.1f}")
+    print(f"{b:>8.5f} {fp:>12.1f}")
 
 # ---- 3) Effect of occupancy ----
-print("\nOccupancy vs optimal price (comp = 3000)")
+print("\nOccupancy vs optimal price (comp = 3500)")
 print(f"{'occ':>5} {'final price':>12}")
-occs = np.arange(0, 1.0, 0.1)
+occs = np.array([0.0, 0.5, 0.9, 0.95, 0.96, 0.97, 0.98, 0.99])
 final_o = []
 for occ in occs:
-    fp = get_lp_price(float(occ), 3000)
+    fp = get_lp_price(float(occ), 3500)
     final_o.append(fp)
     print(f"{occ:>5.0%} {fp:>12.1f}")
 
