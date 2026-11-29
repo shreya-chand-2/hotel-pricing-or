@@ -1,4 +1,4 @@
-"""P3: Sensitivity analysis - inputs badalne pe optimal price kaise move karta hai."""
+"""P3: Sensitivity analysis - how the optimal price moves when one input changes."""
 import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
@@ -12,11 +12,11 @@ from lp_pricing import get_lp_price
 
 
 def unconstrained_price(comp_price, p):
-    """Bina kisi limit ke best price: (a + c*comp) / (2b)."""
+    """Best price ignoring all limits: (a + c*comp) / (2b)."""
     return (p["demand_a"] + p["demand_c"] * comp_price) / (2 * p["demand_b"])
 
 
-# ---- 1) Competitor price badalne ka asar ----
+# ---- 1) Effect of competitor price ----
 comps = np.arange(2000, 5001, 500)
 print("Competitor price vs optimal price (occupancy = 40%)")
 print(f"{'comp':>6} {'p* (no limits)':>15} {'final price':>12}")
@@ -26,7 +26,7 @@ for comp in comps:
     final_c.append(fp)
     print(f"{comp:>6} {unconstrained_price(comp, PARAMS):>15.1f} {fp:>12.1f}")
 
-# ---- 2) Price sensitivity (b) badalne ka asar ----
+# ---- 2) Effect of price sensitivity b ----
 print("\nPrice sensitivity b vs optimal price (comp = 3000, occupancy = 0%)")
 print(f"{'b':>7} {'final price':>12}")
 bs = np.array([0.02, 0.025, 0.03, 0.04, 0.05, 0.06])
@@ -37,7 +37,7 @@ for b in bs:
     final_b.append(fp)
     print(f"{b:>7.3f} {fp:>12.1f}")
 
-# ---- 3) Occupancy badalne ka asar ----
+# ---- 3) Effect of occupancy ----
 print("\nOccupancy vs optimal price (comp = 3000)")
 print(f"{'occ':>5} {'final price':>12}")
 occs = np.arange(0, 1.0, 0.1)
