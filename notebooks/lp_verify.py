@@ -8,7 +8,7 @@ matplotlib.use("Agg")  # save to file, no window
 import matplotlib.pyplot as plt
 
 from config import PARAMS
-from lp_pricing import get_lp_price, expected_demand
+from lp_pricing import get_lp_price, expected_demand, daily_capacity
 
 
 def solver_price(occupancy, comp_price, p=PARAMS):
@@ -16,10 +16,10 @@ def solver_price(occupancy, comp_price, p=PARAMS):
 
     Golden-section search: repeatedly shrinks the price range until the peak is found.
     """
-    rooms_left = p["total_rooms"] * (1 - occupancy)
+    capacity = daily_capacity(occupancy, p)
 
     def revenue(price):
-        d = min(expected_demand(price, comp_price, p), rooms_left)  # cannot sell more than rooms left
+        d = min(expected_demand(price, comp_price, p), capacity)  # cannot sell more than daily capacity
         return price * d
 
     lo, hi = p["price_floor"], p["price_ceiling"]
@@ -43,9 +43,9 @@ for occ, comp in [(0.2, 3000), (0.6, 3000), (0.9, 3000), (0.9, 4500), (0.5, 2000
 
 # ---- 2) Price vs revenue curve ----
 occ, comp = 0.6, 3000
-rooms_left = PARAMS["total_rooms"] * (1 - occ)
+capacity = daily_capacity(occ)
 prices = np.linspace(PARAMS["price_floor"], PARAMS["price_ceiling"], 300)
-revenue = [p * min(expected_demand(p, comp), rooms_left) for p in prices]
+revenue = [p * min(expected_demand(p, comp), capacity) for p in prices]
 best = get_lp_price(occ, comp)
 
 plt.figure(figsize=(7, 4))

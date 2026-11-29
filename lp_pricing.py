@@ -6,16 +6,26 @@ Demand:     D(p) = a - b*p + c*p_comp
 Objective:  maximize  R(p) = p * D(p)
 Constraints:
     price_floor <= p <= price_ceiling
-    D(p) <= rooms_left            (capacity: cannot sell more rooms than are left)
+    D(p) <= capacity              (capacity: min(rooms left, daily sales quota))
 
 R(p) is a concave quadratic, so a closed-form solution exists:
     dR/dp = a + c*p_comp - 2*b*p = 0   =>   p* = (a + c*p_comp) / (2b)
 The result is then clipped to the constraints.
-The capacity constraint D(p) <= rooms_left gives a lower bound on price:
-    p >= (a + c*p_comp - rooms_left) / b
+The daily capacity is min(rooms_left, total_rooms / horizon_days): we never plan to sell
+more than the rooms left, nor more per day than the quota that spreads all rooms evenly
+over the booking window. The capacity constraint D(p) <= capacity gives a lower bound:
+    p >= (a + c*p_comp - capacity) / b
 """
 
 from config import PARAMS
+
+
+def daily_capacity(occupancy, params=None):
+    """Rooms we are willing to sell today: min(rooms left, even daily quota)."""
+    p = params or PARAMS
+    rooms_left = p["total_rooms"] * (1.0 - occupancy)
+    daily_quota = p["total_rooms"] / p["horizon_days"]
+    return min(rooms_left, daily_quota)
 
 
 def get_lp_price(occupancy, comp_price, params=None):
@@ -27,13 +37,13 @@ def get_lp_price(occupancy, comp_price, params=None):
     """
     p = params or PARAMS
     a, b, c = p["demand_a"], p["demand_b"], p["demand_c"]
-    rooms_left = p["total_rooms"] * (1.0 - occupancy)
+    capacity = daily_capacity(occupancy, p)
 
     # 1) Unconstrained revenue-maximizing price
     p_star = (a + c * comp_price) / (2.0 * b)
 
     # 2) Capacity constraint: lower bound on price
-    p_capacity = (a + c * comp_price - rooms_left) / b
+    p_capacity = (a + c * comp_price - capacity) / b
 
     # 3) Bounds: floor/ceiling + capacity
     lower = max(p["price_floor"], p_capacity)
