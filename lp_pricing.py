@@ -6,22 +6,23 @@ Demand:     D(p) = a - b*p + c*p_comp
 Objective:  maximize  R(p) = p * D(p)
 Constraints:
     price_floor <= p <= price_ceiling
-    D(p) <= rooms_left            (capacity: demand se zyada rooms nahi bech sakte)
+    D(p) <= rooms_left            (capacity: cannot sell more rooms than are left)
 
-R(p) concave quadratic hai, isliye closed-form solution milta hai:
+R(p) is a concave quadratic, so a closed-form solution exists:
     dR/dp = a + c*p_comp - 2*b*p = 0   =>   p* = (a + c*p_comp) / (2b)
-Phir constraints ke andar clip karte hain.
-Capacity constraint D(p) <= rooms_left  =>  p >= (a + c*p_comp - rooms_left) / b
+The result is then clipped to the constraints.
+The capacity constraint D(p) <= rooms_left gives a lower bound on price:
+    p >= (a + c*p_comp - rooms_left) / b
 """
 
 from config import PARAMS
 
 
 def get_lp_price(occupancy, comp_price, params=None):
-    """Optimal price return karta hai.
+    """Return the revenue-maximizing price.
 
-    occupancy  : float in [0, 1], abhi kitne % rooms bhare hain
-    comp_price : competitor ka current rate
+    occupancy  : float in [0, 1], share of rooms currently booked
+    comp_price : competitor's current rate
     params     : dict (default: config.PARAMS)
     """
     p = params or PARAMS
@@ -41,6 +42,7 @@ def get_lp_price(occupancy, comp_price, params=None):
 
 
 def expected_demand(price, comp_price, params=None):
+    """Expected demand (number of rooms) at a given price; never negative."""
     p = params or PARAMS
     return max(0.0, p["demand_a"] - p["demand_b"] * price + p["demand_c"] * comp_price)
 
