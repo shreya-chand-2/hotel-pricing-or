@@ -1,7 +1,4 @@
-"""Shared config (owner: P1). Sab modules yahin se params lete hain.
 
-NOTE: Ye starter values hain, P1 final karega. Baaki log isko edit na karein.
-"""
 # Global parameters (hotel, demand model, competitor, simulation)
 PARAMS = {
     # ---------------- Hotel ----------------
