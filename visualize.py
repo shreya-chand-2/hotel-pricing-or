@@ -5,7 +5,7 @@ so adding or removing a method needs no code change here.
 
     plot_price_vs_time(episodes_by_method)        average price per day (+ competitor)
     plot_occupancy_vs_time(episodes_by_method)    average occupancy per day
-    plot_revenue_comparison(results_by_method)    mean revenue with 95% CI
+
     plot_revenue_distribution(results_by_method)  spread of revenue across seasons
     plot_price_gap(episodes_by_method)            average price gap to the competitor
 
@@ -65,10 +65,10 @@ def plot_revenue_comparison(results_by_method, save_path=None):
     names = list(results_by_method)
     stats = [summarize(r) for r in results_by_method.values()]
     means = [s["mean_revenue"] for s in stats]
-    cis = [s["ci95"] for s in stats]
+   
 
     fig, ax = plt.subplots(figsize=(7, 4.5))
-    bars = ax.bar(names, means, yerr=cis, capsize=6,
+    bars = ax.bar(names, means,
                   color=[_color(n) or "#2ca02c" for n in names])
     for bar, m in zip(bars, means):
         ax.text(bar.get_x() + bar.get_width() / 2, m * 0.5, f"{m:,.0f}",

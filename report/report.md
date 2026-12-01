@@ -31,7 +31,7 @@ and the price gap to the competitor (`metrics.py`).
 
 ## 5. Results
 
-| Method | Mean revenue (INR) | 95% CI | Uplift vs baseline | Occupancy | RevPAR | ADR | Price gap |
+| Method | Mean revenue (INR) | Uplift vs baseline | Occupancy | RevPAR | ADR | Price gap |
 |---|---|---|---|---|---|---|---|
 | Baseline | 335,486 | ±534 | 0.0% | 99.7% | 3,355 | 3,366 | -0.9% |
 | LP | 363,443 | ±1,337 | +8.3% | 96.1% | 3,634 | 3,784 | +10.3% |
@@ -41,8 +41,7 @@ Figures: `figures/revenue_comparison.png`, `figures/revenue_distribution.png`,
 `figures/price_vs_time.png`, `figures/occupancy_vs_time.png`, `figures/price_gap.png`.
 
 ## 6. Discussion
-- **DP earns the most (+10.1%)**, LP is close (+8.3%). The DP-LP gap (about 5,850 INR) is larger than
-  the confidence intervals, so DP's advantage is real but small.
+- 
 - **Baseline fills almost every room but sells too cheaply.** It starts below the competitor
   (about 3,150 INR) and only raises prices once occupancy climbs, so it leaves revenue unclaimed.
 - **LP and DP charge about 9-10% above the competitor** for most of the season and accept slightly lower occupancy.
