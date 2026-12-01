@@ -28,7 +28,7 @@ def summarize(result, params=PARAMS):
     Metrics:
         mean_revenue   average total revenue per season (INR)
         std_revenue    spread of revenue across seasons
-        ci95           95% confidence half-width of the mean revenue
+       
         mean_occupancy average share of rooms sold (0 to 1)
         revpar         revenue per available room = revenue / total rooms
         adr            average daily rate = revenue / rooms sold
@@ -41,7 +41,7 @@ def summarize(result, params=PARAMS):
     return {
         "mean_revenue": mean_rev,
         "std_revenue": float(result["std_revenue"]),
-        "ci95": float(1.96 * revenues.std(ddof=1) / np.sqrt(len(revenues))),
+       
         "mean_occupancy": float(result["mean_occupancy"]),
         "revpar": mean_rev / total_rooms,
         "adr": mean_rev / rooms_sold if rooms_sold > 0 else 0.0,
